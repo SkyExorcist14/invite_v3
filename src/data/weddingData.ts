@@ -60,6 +60,20 @@ export type WeddingEvent = {
   schedule?: { label: string; time: string }[];
   /** Where to drop a photo / caricature for this event. Optional. */
   imagePath: string;
+  /**
+   * Full-bleed painted artwork for the event banner (e.g. "/images/reception-banner.webp").
+   * When set, it REPLACES the gradient decoration + caricature: the image fills the
+   * whole banner (cropped, never stretched) and the event title sits on top of it.
+   */
+  backgroundImage?: string;
+  /** CSS object-position for `backgroundImage` (default "50% 50%"). */
+  backgroundPosition?: string;
+  /**
+   * Banner height. "tall" gives artwork that needs more vertical room (a scene
+   * plus a long title) extra height on both phone and desktop. Default keeps the
+   * standard 256px / 320px banner.
+   */
+  bannerSize?: "default" | "tall";
   locationReady: boolean;
 };
 
@@ -83,6 +97,8 @@ export const events: WeddingEvent[] = [
       decor: "petals",
     },
     imagePath: "",
+    backgroundImage: "/images/sukhmani-sahib-banner.webp",
+    bannerSize: "tall",
     locationReady: true,
   },
   {
@@ -150,7 +166,8 @@ export const events: WeddingEvent[] = [
       petalColors: ["#F3722C", "#F4A261", "#81D8D0", "#B87333"],
       decor: "petals",
     },
-    imagePath: "/images/anand-karaj.png",
+    imagePath: "",
+    backgroundImage: "/images/anand-karaj-banner.webp",
     locationReady: true,
   },
   {
@@ -173,7 +190,9 @@ export const events: WeddingEvent[] = [
       petalColors: ["#C7A24C", "#9B111E", "#F1E3C6", "#5D3FD3"],
       decor: "regal",
     },
-    imagePath: "/images/reception.png",
+    imagePath: "",
+    backgroundImage: "/images/reception-banner.webp",
+    backgroundPosition: "50% 40%",
     locationReady: true,
   },
 ];

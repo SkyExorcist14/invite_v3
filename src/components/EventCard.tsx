@@ -19,6 +19,13 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
+/** Soft halo behind banner text drawn over artwork: dark on dark art, paper-coloured on light art. */
+function bannerGlow(onDark: boolean | undefined, blur: number) {
+  return onDark
+    ? `0 2px ${blur}px rgba(5,8,24,0.85)`
+    : `0 0 ${blur}px rgba(255,250,242,0.95), 0 0 ${blur * 2}px rgba(255,250,242,0.8)`;
+}
+
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="text-center">
@@ -71,35 +78,76 @@ export default function EventCard({ event }: EventCardProps) {
       >
         {/* COLORED BANNER — the only place this event's palette appears */}
         <div
-          className={`relative flex h-64 flex-col items-center justify-end gap-1.5 overflow-hidden bg-gradient-to-br px-6 pb-7 pt-4 text-center sm:h-80 ${colors.bgGradient}`}
+          className={`relative flex flex-col items-center justify-end gap-1.5 overflow-hidden bg-gradient-to-br px-6 pb-7 pt-4 text-center ${
+            event.bannerSize === "tall" ? "h-[22rem] sm:h-96" : "h-64 sm:h-80"
+          } ${colors.bgGradient}`}
         >
-          {/* soft vignette so text always reads against the gradient */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
+          {event.backgroundImage ? (
+            <>
+              {/*
+                Painted artwork fills the banner. object-cover crops it to the
+                banner's shape instead of stretching, so nothing is distorted.
+                The focal point is biased toward the vertical middle, where the
+                popping bottles are. The file is ~1.7x the largest banner width
+                so it stays sharp on retina screens.
+              */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={event.backgroundImage}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+                style={{ objectPosition: event.backgroundPosition ?? "50% 50%" }}
+              />
+              {colors.textOnDark ? (
+                <>
+                  {/* dark art: deep navy fade + soft pool of shade keep the light title legible */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b1c]/85 via-[#070b1c]/30 to-transparent sm:from-[#070b1c]/75 sm:via-[#070b1c]/10" />
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_82%,rgba(7,11,28,0.75),transparent)]" />
+                </>
+              ) : (
+                /* light art: a faint paper-coloured haze keeps the dark title legible */
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_40%_at_50%_86%,rgba(255,250,242,0.7),transparent)]" />
+              )}
+            </>
+          ) : (
+            <>
+              {/* soft vignette so text always reads against the gradient */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
 
-          {/* ambient, on-theme decoration (string lights, marigolds, petals…) */}
-          <EventDecor
-            decor={colors.decor}
-            accent={colors.accent}
-            accentSoft={colors.accentSoft}
-          />
+              {/* ambient, on-theme decoration (string lights, marigolds, petals…) */}
+              <EventDecor
+                decor={colors.decor}
+                accent={colors.accent}
+                accentSoft={colors.accentSoft}
+              />
 
-          <EventBannerArt
-            imagePath={event.imagePath}
-            accent={colors.accent}
-            accentSoft={colors.accentSoft}
-            decor={colors.decor}
-          />
-          {/*
-            EventBannerArt shows your real caricature from event.imagePath if
-            the file exists, otherwise it falls back to the built-in
-            illustrated couple. To add your art: drop a PNG at
-            public/images/<name>.png and point the event's imagePath at it in
-            src/data/weddingData.ts.
-          */}
-          <h2 className={`relative font-script text-4xl sm:text-5xl ${bannerTextClass}`}>
+              <EventBannerArt
+                imagePath={event.imagePath}
+                accent={colors.accent}
+                accentSoft={colors.accentSoft}
+                decor={colors.decor}
+              />
+              {/*
+                EventBannerArt shows your real caricature from event.imagePath if
+                the file exists, otherwise it falls back to the built-in
+                illustrated couple. To add your art: drop a PNG at
+                public/images/<name>.png and point the event's imagePath at it in
+                src/data/weddingData.ts.
+              */}
+            </>
+          )}
+          <h2
+            className={`relative font-script text-4xl sm:text-5xl ${bannerTextClass}`}
+            style={event.backgroundImage ? { textShadow: bannerGlow(colors.textOnDark, 14) } : undefined}
+          >
             {event.title}
           </h2>
-          <p className={`relative max-w-xs font-heading text-sm italic ${bannerSubTextClass}`}>
+          <p
+            className={`relative max-w-xs font-heading text-sm italic ${bannerSubTextClass}`}
+            style={event.backgroundImage ? { textShadow: bannerGlow(colors.textOnDark, 8) } : undefined}
+          >
             {event.tagline}
           </p>
         </div>

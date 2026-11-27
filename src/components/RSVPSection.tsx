@@ -110,9 +110,7 @@ export default function RSVPSection() {
               </p>
               <OrnamentalDivider className="mx-auto mt-5" />
               <p className="mt-5 font-heading text-base leading-relaxed text-maroon-dark">
-                Your presence and blessings mean the world to us. Kindly, no
-                boxed gifts are necessary. If you wish to bless us further,
-                monetary gifts are warmly appreciated.
+                Your presence and blessings are the greatest gifts we could ask for. We kindly request no boxed gifts and are grateful for your love and generosity in whatever form you choose to express it.
               </p>
             </motion.div>
           </motion.div>
