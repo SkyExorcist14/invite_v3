@@ -6,6 +6,19 @@ import { Heart, Gift, Shirt, X } from "lucide-react";
 import OrnamentalDivider from "./OrnamentalDivider";
 import { rsvp } from "@/data/weddingData";
 
+const ATTIRE_SUGGESTIONS = [
+  { event: "Haldi", note: "Casual and flowy lightweight clothing" },
+  {
+    event: "Sangeet",
+    note: "Bright & Colorful Indian Party Wear; something that can easily show off your wild moves.",
+  },
+  {
+    event: "Anand Karaj",
+    note: "Modest traditional or formal Indian attire. Heads must be covered, and shoes and socks will be removed inside the Gurdwara.",
+  },
+  { event: "Reception", note: "Black Tie / Formal Evening Wear" },
+];
+
 export default function RSVPSection() {
   const [giftOpen, setGiftOpen] = useState(false);
   const [attireOpen, setAttireOpen] = useState(false);
@@ -54,7 +67,7 @@ export default function RSVPSection() {
             Note for Gifts
           </button>
 
-          {/* Attire Suggestions — opens a color-guidance popup */}
+          {/* Attire Suggestions — opens a dress-code popup */}
           <button
             onClick={() => setAttireOpen(true)}
             className="inline-flex items-center gap-2 rounded-full border border-gold-400/60 px-8 py-3 font-body text-sm text-maroon transition hover:bg-gold-300/20"
@@ -156,172 +169,29 @@ export default function RSVPSection() {
                 </div>
 
                 <p className="mt-5 font-body text-[0.65rem] uppercase tracking-[0.35em] text-bark/50">
-                  Wedding Attire
+                  What to Wear
                 </p>
 
-                <h3 className="mt-3 font-script text-4xl text-maroon">
-                  Attire Suggestions
+                <h3 className="mt-3 font-script text-3xl text-maroon sm:text-4xl">
+                  Suggested Wedding Attire
                 </h3>
 
                 <OrnamentalDivider className="mx-auto mt-5" />
-
-                <p className="mt-5 font-heading text-base leading-relaxed text-maroon-dark">
-                  We would love for you to celebrate each occasion with us in
-                  colors inspired by the spirit of the event.
-                </p>
               </div>
 
-              {/* Haldi + Mehendi */}
-              <div className="mt-7 rounded-2xl border border-gold-400/20 bg-white/50 p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-heading text-xl text-maroon">
-                      Haldi + Mehendi
-                    </p>
-                    <p className="mt-1 font-body text-sm italic text-bark/60">
-                      Pastels &amp; Flowers
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 -space-x-1">
-                    {[
-                      "#F9E6A5",
-                      "#F6C85F",
-                      "#F3D0D5",
-                      "#F6C49E",
-                      "#C5D6B6",
-                      "#D7C8E7",
-                      "#FF9B84",
-                      "#E5C4F7",
-                      "#AFC4E7",
-                    ].map((color) => (
-                      <span
-                        key={color}
-                        className="h-6 w-6 rounded-full border-2 border-cream-50"
-                        style={{ backgroundColor: color }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-4 font-body text-sm leading-relaxed text-bark/75">
-                  Buttercream yellow, soft marigold, blush pink, peach,
-                  pistachio green, dusty lavender, coral, mauve, and misty
-                  blue.
-                </p>
-              </div>
-
-              {/* Sangeet */}
-              <div className="mt-4 rounded-2xl border border-gold-400/20 bg-white/50 p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-heading text-xl text-maroon">
-                      Sangeet
-                    </p>
-                    <p className="mt-1 font-body text-sm italic text-bark/60">
-                      Mughal Nights
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 -space-x-1">
-                    {[
-                      "#C9145B",
-                      "#AA2D5A",
-                      "#0B8290",
-                      "#0D6D54",
-                      "#E6AB00",
-                      "#4D214D",
-                      "#C65A20",
-                    ].map((color) => (
-                      <span
-                        key={color}
-                        className="h-6 w-6 rounded-full border-2 border-cream-50"
-                        style={{ backgroundColor: color }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-4 font-body text-sm leading-relaxed text-bark/75">
-                  Rani pink, deep rose, peacock blue, emerald green, mimosa
-                  yellow, aubergine, and terracotta.
-                </p>
-              </div>
-
-              {/* Anand Karaj */}
-              <div className="mt-4 rounded-2xl border border-gold-400/20 bg-white/50 p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-heading text-xl text-maroon">
-                      Anand Karaj
-                    </p>
-                    <p className="mt-1 font-body text-sm italic text-bark/60">
-                      Wedding Ceremony
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 -space-x-1">
-                    {[
-                      "#82C8E8",
-                      "#75BBDD",
-                      "#4699CC",
-                      "#16B5B5",
-                      "#91CECA",
-                      "#FF5B55",
-                      "#FF8A00",
-                      "#BE782B",
-                      "#C65320",
-                    ].map((color) => (
-                      <span
-                        key={color}
-                        className="h-6 w-6 rounded-full border-2 border-cream-50"
-                        style={{ backgroundColor: color }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-4 font-body text-sm leading-relaxed text-bark/75">
-                  Baby blue, sky blue, Carolina blue, Tiffany blue, teal blue,
-                  tangelo, sunset orange, copper, and terracotta.
-                </p>
-              </div>
-
-              {/* Reception */}
-              <div className="mt-4 rounded-2xl border border-gold-400/20 bg-white/50 p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-heading text-xl text-maroon">
-                      Reception
-                    </p>
-                    <p className="mt-1 font-body text-sm italic text-bark/60">
-                      Royalty &amp; Regalia
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 -space-x-1">
-                    {[
-                      "#111C3A",
-                      "#1245B8",
-                      "#9B1238",
-                      "#4B1D52",
-                      "#614096",
-                      "#B18D56",
-                      "#CDB78A",
-                      "#E9D9AF",
-                      "#1D1D1D",
-                    ].map((color) => (
-                      <span
-                        key={color}
-                        className="h-6 w-6 rounded-full border-2 border-cream-50"
-                        style={{ backgroundColor: color }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-4 font-body text-sm leading-relaxed text-bark/75">
-                  Midnight blue, royal blue, ruby red, deep plum, royal purple,
-                  antique gold, purdue gold, champagne, and black onyx.
-                </p>
-              </div>
-
-              <p className="mt-6 text-center font-body text-xs italic text-bark/50">
-                These are suggestions, not strict requirements — wear what
-                makes you feel comfortable celebrating with us.
-              </p>
+              <ul className="mt-6 list-disc space-y-4 pl-6 text-left marker:text-gold-600">
+                {ATTIRE_SUGGESTIONS.map(({ event, note }) => (
+                  <li
+                    key={event}
+                    className="pl-1 font-body text-sm leading-relaxed text-bark/80 sm:text-base"
+                  >
+                    <span className="font-heading text-lg text-maroon sm:text-xl">
+                      {event}:
+                    </span>{" "}
+                    {note}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </motion.div>
         )}

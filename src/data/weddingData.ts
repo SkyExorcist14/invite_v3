@@ -73,7 +73,7 @@ export type WeddingEvent = {
    * plus a long title) extra height on both phone and desktop. Default keeps the
    * standard 256px / 320px banner.
    */
-  bannerSize?: "default" | "tall";
+  bannerSize?: "default" | "tall" | "arch";
   locationReady: boolean;
 };
 
@@ -120,7 +120,9 @@ export const events: WeddingEvent[] = [
       petalColors: ["#FFC857", "#FFD3DC", "#B7D7A8", "#D9CFEA", "#FF8C7A"],
       decor: "marigold",
     },
-    imagePath: "/images/haldi.png",
+    imagePath: "",
+    backgroundImage: "/images/haldi-banner.webp",
+    bannerSize: "arch",
     locationReady: true,
   },
   {
@@ -140,11 +142,12 @@ export const events: WeddingEvent[] = [
       bgGradient: "from-sangeet-aubergine via-sangeet-rose to-sangeet-peacock",
       accent: "#F0C419",
       accentSoft: "#E0218A",
-      textOnDark: true,
       petalColors: ["#F0C419", "#E0218A", "#0B6E4F", "#C1502E"],
       decor: "lights",
     },
-    imagePath: "/images/sangeet.png",
+    imagePath: "",
+    backgroundImage: "/images/sangeet-banner.webp",
+    bannerSize: "arch",
     locationReady: true,
   },
   {

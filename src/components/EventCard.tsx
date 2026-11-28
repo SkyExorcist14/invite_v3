@@ -79,7 +79,11 @@ export default function EventCard({ event }: EventCardProps) {
         {/* COLORED BANNER — the only place this event's palette appears */}
         <div
           className={`relative flex flex-col items-center justify-end gap-1.5 overflow-hidden bg-gradient-to-br px-6 pb-7 pt-4 text-center ${
-            event.bannerSize === "tall" ? "h-[22rem] sm:h-96" : "h-64 sm:h-80"
+            event.bannerSize === "arch"
+              ? "h-[26rem] sm:h-96"
+              : event.bannerSize === "tall"
+                ? "h-[22rem] sm:h-96"
+                : "h-64 sm:h-80"
           } ${colors.bgGradient}`}
         >
           {event.backgroundImage ? (
