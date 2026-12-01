@@ -158,20 +158,9 @@ export default function EventCard({ event }: EventCardProps) {
 
         {/* LIGHT BODY — info + actions, always on white regardless of event */}
         <div className="p-7 text-center sm:p-9">
-          {/* Theme now carries the elegant serif treatment; the subtitle takes
-              the small letter-spaced caption look (the two swapped places). */}
-          <p
-            className="font-heading text-xl tracking-[0.12em] sm:text-2xl"
-            style={{ color: colors.accent }}
-          >
-            {event.theme}
-          </p>
-          {event.subtitle && (
-            <p className="mt-1.5 font-body text-[0.7rem] uppercase tracking-[0.32em] text-bark/50">
-              {event.subtitle}
-            </p>
-          )}
-
+          {/* The event title lives in the banner artwork, so the gold theme
+              heading and the small caption that used to sit here have been
+              removed. */}
           <OrnamentalDivider
             className="my-6"
             color={colors.accent}

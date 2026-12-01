@@ -105,7 +105,7 @@ export const events: WeddingEvent[] = [
     id: "haldi",
     title: "Haldi Hai Rachne Wali",
     subtitle: "Golden Hours",
-    tagline: "An afternoon of turmeric, laughter, and blessings.",
+    tagline: "An afternoon of turmeric, laughter and blessings.",
     date: "Wednesday, 9th June 2027",
     time: "2:00 PM",
     startIso: "2027-06-09T14:00:00-07:00",
@@ -153,7 +153,7 @@ export const events: WeddingEvent[] = [
   {
     id: "anand-karaj",
     title: "Anand Karaj",
-    tagline: "A sacred union, blessed by Waheguru Ji.",
+    tagline: "A sacred union blessed by Waheguru Ji.",
     date: "Friday, 11th June 2027",
     time: "9:30 AM",
     startIso: "2027-06-11T09:30:00-07:00",
@@ -176,7 +176,7 @@ export const events: WeddingEvent[] = [
   {
     id: "reception",
     title: "The Royal Reception",
-    tagline: "An evening of celebration, in royal style.",
+    tagline: "An evening of celebration in royal style.",
     date: "Saturday, 12th June 2027",
     time: "7:00 PM",
     startIso: "2027-06-12T19:00:00-07:00",
