@@ -7,16 +7,16 @@ import OrnamentalDivider from "./OrnamentalDivider";
 import { rsvp } from "@/data/weddingData";
 
 const ATTIRE_SUGGESTIONS = [
-  { event: "Haldi", note: "Casual and flowy lightweight clothing" },
+  { event: "Haldi", note: "Casual and flowy lightweight clothing." },
   {
     event: "Sangeet",
-    note: "Bright & Colorful Indian Party Wear; something that can easily show off your wild moves.",
+    note: "Bright & Colorful Indian Party Wear, something that can easily show off your wild moves.",
   },
   {
     event: "Anand Karaj",
     note: "Modest traditional or formal Indian attire. Heads must be covered, and shoes and socks will be removed inside the Gurdwara.",
   },
-  { event: "Reception", note: "Black Tie / Formal Evening Wear" },
+  { event: "Reception", note: "Black Tie / Formal Evening Wear." },
 ];
 
 export default function RSVPSection() {
