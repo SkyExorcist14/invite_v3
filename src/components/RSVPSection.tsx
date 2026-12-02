@@ -14,7 +14,7 @@ const ATTIRE_SUGGESTIONS = [
   },
   {
     event: "Anand Karaj",
-    note: "Modest traditional or formal Indian attire. Heads must be covered, and shoes and socks will be removed inside the Gurdwara.",
+    note: "Modest traditional or formal Indian attire. Heads are required to be covered, and shoes and socks are to be removed inside the Gurudwara.",
   },
   { event: "Reception", note: "Black Tie / Formal Evening Wear." },
 ];
